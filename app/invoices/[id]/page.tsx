@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter, useParams } from 'next/navigation'
-import { ArrowLeft, Printer, CheckCircle, XCircle, Send, Trash2 } from 'lucide-react'
+import { ArrowLeft, Printer, CheckCircle, XCircle, Send, Trash2, Pencil } from 'lucide-react'
 import { Invoice, Customer, Vehicle, InvoiceItem } from '@/lib/utils'
 
 export default function InvoiceDetailPage() {
@@ -137,6 +137,13 @@ export default function InvoiceDetailPage() {
       Delete permanently
     </button>
       )}
+            <button
+              onClick={() => router.push(`/invoices/${id}/edit`)}
+              className="flex items-center gap-2 px-3 py-2 bg-amber-100 hover:bg-amber-200 text-amber-800 rounded-lg text-sm font-medium"
+            >
+            <Pencil className="w-4 h-4" />
+              Edit
+            </button>
             <button
               onClick={handlePrint}
               className="flex items-center gap-2 px-3 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg text-sm font-medium"
