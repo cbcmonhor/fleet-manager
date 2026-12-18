@@ -16,10 +16,11 @@ export default function InvoicesPage() {
 
   async function loadData() {
     setLoading(true)
-    const { data: invoicesData } = await supabase
-      .from('invoices')
-      .select('*')
-      .order('created_at', { ascending: false })
+  const { data: invoicesData } = await supabase
+  .from('invoices')
+  .select('*')
+  .order('date', { ascending: true })
+  .order('created_at', { ascending: true })
 
     const { data: customersData } = await supabase
       .from('customers')

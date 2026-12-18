@@ -175,7 +175,7 @@ export default function InvoiceDetailPage() {
                   Vencimiento: {new Date(invoice.due_date).toLocaleDateString('es-ES')}
                 </p>
               )}
-              <span className={`inline-block mt-2 text-xs font-bold px-3 py-1 rounded-full ${
+              <span className={`print:hidden inline-block mt-2 text-xs font-bold px-3 py-1 rounded-full ${
                 invoice.status === 'paid'      ? 'bg-green-100 text-green-700' :
                 invoice.status === 'sent'      ? 'bg-blue-100 text-blue-700' :
                 invoice.status === 'cancelled' ? 'bg-red-100 text-red-700' :
